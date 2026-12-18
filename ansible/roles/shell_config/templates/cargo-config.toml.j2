@@ -1,0 +1,14 @@
+# {{ ansible_managed | default('Managed by Ansible (roles/shell_config) — local edits will be overwritten.') }}
+
+# Centralized default for Cargo artifacts. Project-level .cargo/config.toml
+# files take precedence over this user-level config, so a repository can keep
+# its artifacts on another volume by setting build.target-dir there.
+[build]
+target-dir = "{{ local_home }}/.cache/cargo-target"
+
+# Keep full debug info for workspace crates, but omit debug info from dependency
+# crates in dev/test builds. Profile tables in Cargo config override the
+# project's Cargo.toml manifest; a project can override this again from its own
+# .cargo/config.toml.
+[profile.dev.package."*"]
+debug = false

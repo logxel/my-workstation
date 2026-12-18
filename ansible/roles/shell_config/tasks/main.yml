@@ -41,6 +41,31 @@
   tags:
     - shell-config
 
+- name: Ensure ~/.cargo exists
+  ansible.builtin.file:
+    path: "{{ local_home }}/.cargo"
+    state: directory
+    owner: "{{ local_user }}"
+    group: "{{ local_user }}"
+    mode: "0755"
+  become: true
+  become_user: "{{ local_user }}"
+  tags:
+    - shell-config
+
+- name: Deploy the managed ~/.cargo/config.toml
+  ansible.builtin.template:
+    src: cargo-config.toml.j2
+    dest: "{{ local_home }}/.cargo/config.toml"
+    owner: "{{ local_user }}"
+    group: "{{ local_user }}"
+    mode: "0644"
+    force: true
+  become: true
+  become_user: "{{ local_user }}"
+  tags:
+    - shell-config
+
 - name: Deploy the sudo-rs-compatible journal vacuum wrapper
   ansible.builtin.copy:
     src: workstation-journal-vacuum.sh
